@@ -5,6 +5,7 @@
 //   node screenshot.mjs http://localhost:5173 overlap-grid --mobile
 //
 // Flags: --login (sign in first using TIKCAL_TEST_EMAIL / TIKCAL_TEST_PASSWORD env vars)  --mobile (390x844)  --width=N  --height=N  --viewport (clip to fold)
+//        --scale=N (device pixel ratio, default 2)  --wait=MS (settle before capture)  --mask=TEXT (replace TEXT with ••• in page text)
 // Saves to ./temporary screenshots/screenshot-N[-label].png, never overwriting.
 
 import puppeteer from 'puppeteer'
@@ -50,7 +51,7 @@ const outPath = path.join(OUT_DIR, name)
 const browser = await puppeteer.launch({ headless: 'new' })
 try {
   const page = await browser.newPage()
-  await page.setViewport({ width, height, deviceScaleFactor: 2, isMobile: mobile, hasTouch: mobile })
+  await page.setViewport({ width, height, deviceScaleFactor: Number(flagVal("scale")) || 2, isMobile: mobile, hasTouch: mobile })
 
   const errors = []
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
@@ -72,6 +73,18 @@ try {
     }
   }
   await page.goto(url, { waitUntil: 'networkidle0', timeout: 30_000 })
+  // --wait=MS: let loaders/animations settle before capture.
+  const waitMs = flagVal('wait')
+  if (waitMs) await new Promise((r) => setTimeout(r, waitMs))
+  // --mask=TEXT: replace TEXT with "•••" in visible text nodes (keeps personal data out of shots).
+  const maskArg = args.find((a) => a.startsWith('--mask='))
+  if (maskArg) {
+    const needle = maskArg.slice('--mask='.length)
+    await page.evaluate((n) => {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      while (w.nextNode()) if (w.currentNode.nodeValue.includes(n)) w.currentNode.nodeValue = w.currentNode.nodeValue.split(n).join('•••')
+    }, needle)
+  }
   // Scroll the whole page so scroll-reveal sections trigger before a full-page capture.
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 300) {
