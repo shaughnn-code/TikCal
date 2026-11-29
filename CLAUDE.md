@@ -52,6 +52,12 @@ Linked project: `pirlflebmiylgusmqhhk` (TikCal). Apply migrations with `supabase
 - Supabase default privileges may grant DML to `anon` on new public tables. Withholding a `GRANT` is not a control. RLS is: a table with no INSERT/UPDATE/DELETE policy rejects direct writes.
 - Verify security changes against the live DB with the anon key (`curl $VITE_SUPABASE_URL/rest/v1/rpc/<fn>`), not by reading the SQL. That's how the `cleanup_expired_overlaps` hole was caught.
 
+## Database Migrations
+
+- Apply migrations with `supabase db push`, but always run `supabase db push --dry-run` first and show me the pending SQL.
+- Only push after I say "go" for that specific migration. Never push destructive SQL (drop table, drop column, delete, truncate) without a separate explicit confirmation.
+- After a push, verify the effect with a read-only query: check the actual tables, columns, policies, or functions. Do not just check the migrations table, which can show 'applied' when the change didn't take.
+
 ## Conventions
 
 - Icons via `@iconify/react`, Phosphor set (`ph:`), through `src/components/icons.jsx`.
