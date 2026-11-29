@@ -198,9 +198,12 @@ export async function getGoogleBusy(timeMin, timeMax) {
 }
 
 // Forget the Google connection (clears tokens + the connected indicator).
+// Server-side RPC: calendar_connections has no SELECT policy (tokens stay
+// unreadable), so a client .delete() matches 0 rows and silently keeps tokens.
+// eslint-disable-next-line no-unused-vars
 export async function disconnectGoogle(userId) {
-  await supabase.from('calendar_connections').delete().eq('user_id', userId)
-  await supabase.from('profiles').update({ google_calendar_email: null }).eq('id', userId)
+  const { error } = await supabase.rpc('disconnect_google')
+  if (error) throw error
 }
 
 // ─── MUSIC TASTE (Spotify / Apple Music) ────────────────────────────────────
@@ -223,10 +226,12 @@ export async function syncSpotify() {
   return data
 }
 
+// Server-side RPC for the same reason as disconnectGoogle (music_connections
+// has no SELECT policy, so a client delete silently leaves the tokens).
+// eslint-disable-next-line no-unused-vars
 export async function disconnectSpotify(userId) {
-  await supabase.from('music_connections').delete().eq('user_id', userId).eq('provider', 'spotify')
-  await supabase.from('music_artists').delete().eq('user_id', userId).eq('provider', 'spotify')
-  await supabase.from('profiles').update({ spotify_name: null }).eq('id', userId)
+  const { error } = await supabase.rpc('disconnect_spotify')
+  if (error) throw error
 }
 
 // The user's saved artists (across providers), lowest rank = most listened.
