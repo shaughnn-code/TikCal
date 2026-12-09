@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth.jsx'
 import { supabase } from '../supabaseClient.js'
 import { getInboxToken, getAutoImportStatus, getFeedToken, rotateFeedToken, feedUrls, startGoogleConnect, disconnectGoogle, startSpotifyConnect, disconnectSpotify, syncSpotify } from '../lib/db.js'
+import { GOOGLE_CONNECT_ENABLED } from '../lib/features.js'
 import { GridBg, Wrap, Btn, SecLabel, HudBox, Spinner, Reveal, Typed, CountUp } from '../components/ui.jsx'
 import { Icon, Totem } from '../components/icons.jsx'
 import { totemByIcon } from '../lib/constants.js'
@@ -140,7 +141,7 @@ export default function Profile() {
 
   const googleOn = !!profile?.google_calendar_email
   const spotifyOn = !!profile?.spotify_name
-  const appleOn = !!profile?.apple_music_on
+  const showGoogle = GOOGLE_CONNECT_ENABLED || googleOn
 
   const copyBtn = (done, onClick, disabled, variant = 'ice') => (
     <Btn variant={done ? 'ghost' : variant} onClick={onClick} disabled={disabled} cls="shrink-0">
@@ -175,7 +176,7 @@ export default function Profile() {
                 </div>
               </div>
               <div className="flex items-center gap-2 mt-4">
-                <StatusPill on={googleOn} label="Google" />
+                {showGoogle && <StatusPill on={googleOn} label="Google" />}
                 <StatusPill on={spotifyOn} label="Spotify" />
               </div>
               {profile?.bio && <p className="text-slate-400 text-xs mt-3 leading-relaxed line-clamp-2">{profile.bio}</p>}
@@ -363,31 +364,33 @@ export default function Profile() {
           </Reveal>
 
           {/* Connections */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Reveal className="h-full">
-              <HudBox className="p-5 h-full">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <SecLabel className="flex items-center gap-1.5 min-w-0">
-                    <Icon name="google-logo" size={11} className="text-violet shrink-0" /> <Typed text="// google" />
-                  </SecLabel>
-                  <StatusPill on={googleOn} label={googleOn ? 'Live' : 'Off'} />
-                </div>
-                {googleOn ? (
-                  <>
-                    <p className="font-mono text-[11px] text-slate-400 truncate mb-4">{profile.google_calendar_email}</p>
-                    <Btn variant="ghost" onClick={unlinkGoogle} cls="!px-3 !py-2">Disconnect</Btn>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-slate-400 text-xs mb-4 leading-relaxed">
-                      Real free/busy in <button onClick={() => navigate('/plan')} className="text-violet underline">Plan a Night</button>.
-                    </p>
-                    <Btn variant="ice" onClick={connectGoogle} disabled={connecting}>{connecting ? 'Opening…' : 'Connect'}</Btn>
-                  </>
-                )}
-                {gErr && <p className="text-red-400 text-[11px] mt-2">{gErr}</p>}
-              </HudBox>
-            </Reveal>
+          <div className={`grid grid-cols-1 gap-4 ${showGoogle ? 'sm:grid-cols-2' : ''}`}>
+            {showGoogle && (
+              <Reveal className="h-full">
+                <HudBox className="p-5 h-full">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <SecLabel className="flex items-center gap-1.5 min-w-0">
+                      <Icon name="google-logo" size={11} className="text-violet shrink-0" /> <Typed text="// google" />
+                    </SecLabel>
+                    <StatusPill on={googleOn} label={googleOn ? 'Live' : 'Off'} />
+                  </div>
+                  {googleOn ? (
+                    <>
+                      <p className="font-mono text-[11px] text-slate-400 truncate mb-4">{profile.google_calendar_email}</p>
+                      <Btn variant="ghost" onClick={unlinkGoogle} cls="!px-3 !py-2">Disconnect</Btn>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-slate-400 text-xs mb-4 leading-relaxed">
+                        Real free/busy in <button onClick={() => navigate('/plan')} className="text-violet underline">Plan a Night</button>.
+                      </p>
+                      <Btn variant="ice" onClick={connectGoogle} disabled={connecting}>{connecting ? 'Opening…' : 'Connect'}</Btn>
+                    </>
+                  )}
+                  {gErr && <p className="text-red-400 text-[11px] mt-2">{gErr}</p>}
+                </HudBox>
+              </Reveal>
+            )}
 
             <Reveal delay={90} className="h-full">
               <HudBox className="p-5 h-full">
@@ -416,19 +419,6 @@ export default function Profile() {
               </HudBox>
             </Reveal>
 
-            <Reveal delay={180} className="h-full">
-              <HudBox className="p-5 h-full">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <SecLabel className="flex items-center gap-1.5 min-w-0">
-                    <Icon name="apple-logo" size={12} className="text-slate-300 shrink-0" /> <Typed text="// apple_music" />
-                  </SecLabel>
-                  <StatusPill on={appleOn} label={appleOn ? 'Live' : 'Soon'} />
-                </div>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  {appleOn ? 'Connected — feeds Discover.' : 'Coming soon.'}
-                </p>
-              </HudBox>
-            </Reveal>
           </div>
 
           {/* Account + danger zone */}
