@@ -7,6 +7,7 @@ import { getEventAccent } from '../lib/constants.js'
 import { GridBg, Wrap, Btn, Kicker, SecLabel, HudBox, Spinner } from '../components/ui.jsx'
 import { CrewTabs } from '../components/CrewTabs.jsx'
 import { Icon, Totem } from '../components/icons.jsx'
+import { GOOGLE_CONNECT_ENABLED } from '../lib/features.js'
 
 // How far ahead to scout, and which weekdays count as "a night out."
 const WEEKS_AHEAD = 6
@@ -134,7 +135,7 @@ export default function Plan() {
             <span className="font-mono text-[11px] text-mint flex items-center gap-1.5">
               <Icon name="check-circle" size={12} /> Synced with your Google Calendar
             </span>
-          ) : (
+          ) : GOOGLE_CONNECT_ENABLED && (
             <button onClick={() => navigate('/profile')} className="font-mono text-[11px] text-violet underline">
               Connect Google Calendar for real availability →
             </button>

@@ -1,12 +1,11 @@
 import { NavLink } from 'react-router-dom'
 
 // Sub-navigation shared by the three pages that live under the Crew tab.
-// Plan and Sync are still experimental, so they carry a BETA tag here instead
-// of holding their own slots in the main tab bar.
+// Plan and Sync sit here instead of holding their own slots in the main tab bar.
 const TABS = [
   { to: '/friends', label: 'Crew' },
-  { to: '/plan', label: 'Plan', beta: true },
-  { to: '/overlap', label: 'Sync', beta: true, dataTour: 'crew-sync' },
+  { to: '/plan', label: 'Plan' },
+  { to: '/overlap', label: 'Sync', dataTour: 'crew-sync' },
 ]
 
 export const CrewTabs = () => (
@@ -23,9 +22,6 @@ export const CrewTabs = () => (
         }
       >
         {t.label}
-        {t.beta && (
-          <span className="rounded-sm border border-mint/40 px-1 text-[11px] leading-[14px] tracking-normal text-mint">Beta</span>
-        )}
       </NavLink>
     ))}
   </div>
