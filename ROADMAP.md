@@ -27,12 +27,11 @@ Afterglow rebuild is live on tikcal.nyc (`main` at `f9b42e1`) and on the test iP
 
 ## [P0] Critical Outages & Blockers
 
-### P0-1: Inbound email import broken — [#23](https://github.com/shaughnn-code/TikCal/issues/23)
-- **Status:** `[BLOCKED: REQUIRES NICHOLAS]` — DNS done, SendGrid account does not exist yet
-- Namecheap MX records live and verified (`dig @8.8.8.8`): Mail Settings on Custom MX, `@` → `mx1.privateemail.com` / `mx2.privateemail.com` (existing mailbox preserved), `in` → `mx.sendgrid.net` (new).
-- Remaining: SendGrid → Settings → Inbound Parse → Add Host & URL (domain `in.tikcal.nyc`, destination `https://pirlflebmiylgusmqhhk.supabase.co/functions/v1/inbound`, raw MIME unchecked).
-- Real blocker: login to SendGrid failed with `ERR_USERNAME_NOT_FOUND`. The Twilio account exists but has no linked SendGrid product. Needs either linking the Email API / SendGrid product from the Twilio console, or a fresh SendGrid signup under `nicholasshaughnessy@gmail.com`.
-- Impact: the whole auto-import / email-forwarding path is dead until this lands, including the tour step that advertises it (#34/#35).
+### P0-1: Inbound email import — [#23](https://github.com/shaughnn-code/TikCal/issues/23)
+- **Status:** `[NEEDS END-TO-END TEST]` — the code moved from SendGrid to Resend (`1873a18`, `3d64dfe`). The SendGrid Inbound Parse steps in the issue no longer apply.
+- Path: `in.tikcal.nyc` MX → Resend receiving → `email.received` webhook → `functions/v1/inbound`. Secrets and settings: `supabase/functions/README.md`, "Inbound email".
+- Remaining: one real forwarded ticket lands as an event. Manual forward and Gmail auto-forward are separate tests.
+- Impact if it fails: the auto-import card and the tour step that advertises it (#34/#35) are visible in the app.
 
 ---
 
@@ -135,7 +134,7 @@ Apple Music, Ticketmaster, RA and DICE were code-reviewed clean (all degrade gra
 
 ## Open items for Nicholas
 
-1. Get into a real SendGrid account, then finish Inbound Parse for `in.tikcal.nyc` (#23). Biggest single unblock — auto-import is the feature onboarding advertises.
+1. Run the real end-to-end inbound email test on Resend (#23). Auto-import is the feature onboarding advertises.
 2. Enable "Leaked password protection" in the Supabase Auth dashboard (#28).
 3. Run the two `spotify-oauth-*` function deploys above, or authorize the deploy tool (#36).
 4. File the App Store resubmission (#33).
