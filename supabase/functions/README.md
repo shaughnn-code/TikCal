@@ -72,6 +72,32 @@ supabase secrets set APP_URL=https://tikcal.nyc     # where callback returns the
      `https://pirlflebmiylgusmqhhk.supabase.co/functions/v1/google-oauth-callback`
 5. Copy the client ID/secret into the `supabase secrets set` commands above.
 
+## Inbound email (Resend)
+
+Mail to `<name>-<token>@in.tikcal.nyc` is received by Resend, which posts an
+`email.received` webhook to `inbound`. The webhook is signed, not JWT-authed, so
+**always deploy with `--no-verify-jwt`**:
+
+```bash
+supabase functions deploy inbound --no-verify-jwt
+```
+
+Dashboard settings:
+
+- DNS: the `in` MX record Resend shows for the receiving domain `in.tikcal.nyc`.
+- Resend webhook: event `email.received`, URL
+  `https://pirlflebmiylgusmqhhk.supabase.co/functions/v1/inbound`.
+
+Secrets (`supabase secrets set NAME=value`):
+
+| Secret | Value |
+|---|---|
+| `RESEND_WEBHOOK_SECRET` | The webhook's signing secret (`whsec_...`) |
+| `RESEND_RECEIVING_KEY` | Full-access API key; sending-only keys can't read received mail |
+| `RESEND_API_KEY` | Used to send the Gmail forwarding confirmation |
+| `EMAIL_FROM` | `TikCal <noreply@tikcal.nyc>`, once the domain is verified for sending. The default test sender only reaches the Resend account owner |
+| `ANTHROPIC_API_KEY` | Parses the email into event fields |
+
 ## Music + discovery (Spotify / Apple Music / Ticketmaster / RA / DICE)
 
 Apply `0003_music_taste_and_discovery.sql`, then deploy:
