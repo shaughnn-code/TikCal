@@ -537,6 +537,7 @@ export default function Profile() {
               {[
                 'No email login is ever shared — you only forward mail.',
                 'We read only what you forward, never your inbox.',
+                'Forwarded emails are sent to Anthropic (Claude), a third-party AI service, to read the show details.',
                 'Only real ticket confirmations become events; the rest is dropped.',
                 'Stop anytime by deleting the forwarding rule.',
               ].map((point, i) => (
