@@ -5,7 +5,7 @@ import { Totem } from './icons.jsx'
 // `value`/`onChange` store the icon id (e.g. "noto:pill").
 export const TotemSel = ({ value, onChange }) => (
   <div className="grid grid-cols-4 gap-2">
-    {TOTEMS.map((t) => {
+    {TOTEMS.filter((t) => !t.hidden || t.icon === value).map((t) => {
       const sel = value === t.icon
       return (
         <button

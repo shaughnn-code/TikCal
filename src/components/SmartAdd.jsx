@@ -11,6 +11,11 @@ const fileToBase64 = (file) =>
     r.readAsDataURL(file)
   })
 
+const CONSENT_KEY = 'tikcal.smartAdd.aiConsent'
+const readConsent = () => {
+  try { return localStorage.getItem(CONSENT_KEY) === '1' } catch { return false }
+}
+
 const TABS = [
   { id: 'link', label: 'LINK' },
   { id: 'text', label: 'TEXT' },
@@ -29,6 +34,13 @@ export function SmartAdd({ onResult }) {
   const [err, setErr] = useState('')
   const [done, setDone] = useState(false)
   const fileRef = useRef(null)
+  // Permission to send the user's input to a third-party AI (App Review 5.1.2(i)).
+  const [consent, setConsent] = useState(readConsent)
+
+  const allow = () => {
+    try { localStorage.setItem(CONSENT_KEY, '1') } catch { /* private mode: ask again next time */ }
+    setConsent(true)
+  }
 
   const pickImage = async (e) => {
     const f = e.target.files[0]
@@ -112,10 +124,23 @@ export function SmartAdd({ onResult }) {
       {err && <p className="text-red-400 text-xs mt-2">{err}</p>}
       {done && !err && <p className="text-mint text-xs mt-2"><Icon name="check" size={12} className="inline -mt-0.5" /> Filled in below — review and save.</p>}
 
+      {!consent && (
+        <p className="text-slate-400 text-[11px] mt-3 leading-relaxed">
+          Smart Add sends the link, text or screenshot you provide to Anthropic (Claude), a
+          third-party AI service, to read the show details. See our{' '}
+          <a href="/privacy" className="underline hover:text-white">Privacy Policy</a>. You can
+          skip this and fill in the form yourself.
+        </p>
+      )}
+
       <div className="mt-3">
-        <Btn variant="mint" onClick={run} disabled={loading}>
-          {loading ? 'Reading…' : 'Auto-fill ↓'}
-        </Btn>
+        {consent ? (
+          <Btn variant="mint" onClick={run} disabled={loading}>
+            {loading ? 'Reading…' : 'Auto-fill ↓'}
+          </Btn>
+        ) : (
+          <Btn variant="mint" onClick={allow}>Allow Smart Add</Btn>
+        )}
       </div>
     </HudBox>
   )

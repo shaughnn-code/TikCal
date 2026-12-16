@@ -2,10 +2,12 @@
 // Each: { icon, name, vibe }. `icon` is the id stored on profiles.totem
 // (e.g. "noto:pill"); it stays stable so existing profiles keep their totem.
 // The drawing for each id lives in components/totemArt.jsx. No emoji render.
+// `hidden` totems are not offered in the picker (App Review 1.4.3, drug and
+// tobacco references) but still render for profiles that already use them.
 export const TOTEMS = [
   { icon: 'noto:headphone', name: 'Earplugs', vibe: 'Still hears tomorrow. The responsible legend.' },
-  { icon: 'noto:pill', name: 'The Press', vibe: 'You know the one. Sender of two-day weekends.' },
-  { icon: 'noto:candy', name: 'Gum', vibe: 'Jaw’s been working overtime since 1am.' },
+  { icon: 'noto:pill', name: 'The Press', vibe: 'You know the one. Sender of two-day weekends.', hidden: true },
+  { icon: 'noto:candy', name: 'Gum', vibe: 'Jaw’s been working overtime since 1am.', hidden: true },
   { icon: 'noto:sunglasses', name: 'Shades', vibe: 'It’s 7am and the sun is the enemy.' },
   { icon: 'noto:sparkler', name: 'Glow Stick', vibe: 'Main character. Visible from space.' },
   { icon: 'noto:cup-with-straw', name: 'Hydration', vibe: 'Logs water like it’s a whole personality.' },
@@ -13,10 +15,10 @@ export const TOTEMS = [
   { icon: 'noto:battery', name: 'Dead Battery', vibe: 'Off-grid by 2am. Only memories, no photos.' },
   { icon: 'noto:folding-hand-fan', name: 'Hand Fan', vibe: 'Dramatic, devastating, staying cool.' },
   { icon: 'noto:money-with-wings', name: 'Crumpled Cash', vibe: 'Arrived with $200, leaving with lint.' },
-  { icon: 'noto:snowflake', name: 'Bumps', vibe: 'Talking your ear off in the smoking area.' },
-  { icon: 'noto:herb', name: "Devil's Lettuce", vibe: 'Horizontal energy. Vibes only.' },
-  { icon: 'noto:mushroom', name: 'Shrooms', vibe: 'The walls are breathing and that’s fine.' },
-  { icon: 'noto:cigarette', name: 'Last Cig', vibe: 'Always bumming, never carrying.' },
+  { icon: 'noto:snowflake', name: 'Bumps', vibe: 'Talking your ear off in the smoking area.', hidden: true },
+  { icon: 'noto:herb', name: "Devil's Lettuce", vibe: 'Horizontal energy. Vibes only.', hidden: true },
+  { icon: 'noto:mushroom', name: 'Shrooms', vibe: 'The walls are breathing and that’s fine.', hidden: true },
+  { icon: 'noto:cigarette', name: 'Last Cig', vibe: 'Always bumming, never carrying.', hidden: true },
   { icon: 'noto:woozy-face', name: 'Woozy', vibe: 'One too many. Sending it regardless.' },
   { icon: 'noto:sweat-droplets', name: 'Sweaty', vibe: 'Front row, soaked through, no regrets.' },
   { icon: 'noto:tongue', name: 'Tongue', vibe: 'No thoughts. Just lights and bass.' },
