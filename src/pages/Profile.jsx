@@ -258,7 +258,7 @@ export default function Profile() {
                   <Icon name="shield-check" size={12} /> Is it safe?
                 </button>
               </div>
-              <p className="text-slate-400 text-xs mb-4 leading-relaxed">Forward ticket emails here — shows land on your calendar.</p>
+              <p className="text-slate-400 text-xs mb-4 leading-relaxed">Forward ticket emails here — shows land on your calendar. Emails you forward are sent to Anthropic (Claude), a third-party AI service, to read the show details. Only forward emails if you agree.</p>
 
               {importStatus?.count > 0 && (
                 <div className="mb-4">
@@ -537,6 +537,7 @@ export default function Profile() {
               {[
                 'No email login is ever shared — you only forward mail.',
                 'We read only what you forward, never your inbox.',
+                'Forwarded emails are sent to Anthropic (Claude), a third-party AI service, to read the show details.',
                 'Only real ticket confirmations become events; the rest is dropped.',
                 'Stop anytime by deleting the forwarding rule.',
               ].map((point, i) => (

@@ -3,7 +3,7 @@ import Seo from '../components/Seo.jsx'
 
 export default function Privacy() {
   return (
-    <InfoPage kicker="PRIVACY" title="Privacy Policy" updated="Effective August 18, 2026">
+    <InfoPage kicker="PRIVACY" title="Privacy Policy" updated="Effective December 15, 2026">
       <Seo
         title="Privacy Policy"
         path="/privacy"
@@ -32,6 +32,15 @@ export default function Privacy() {
         connections, shared events, and RSVP status so you can see who's going to a show with you.
       </p>
 
+      <p>
+        <strong className="text-white">Smart Add and ticket forwarding (third-party AI)</strong> — if
+        you use Smart Add, the link, text or screenshot you provide is sent to Anthropic's Claude
+        API to read the show details. If you forward an email to your TikCal import address, the
+        content of that email is sent to Anthropic for the same purpose. Both are optional; you can
+        add shows by hand instead. Screenshots and emails can contain personal details such as your
+        name or order number.
+      </p>
+
       <H2>How we use it</H2>
       <p>
         To run and personalize core app features (event matching, calendar sync, crew
@@ -42,7 +51,7 @@ export default function Privacy() {
       <H2>How we share it</H2>
       <p>
         We don't sell your personal information. We share data with service providers strictly to
-        operate the app — Spotify's API, our cloud hosting, ticketing data providers — under
+        operate the app — Spotify's API, Anthropic (Smart Add and ticket forwarding), our cloud hosting, ticketing data providers — under
         confidentiality obligations. We may disclose information if required by law.
       </p>
 
