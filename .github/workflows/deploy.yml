@@ -45,7 +45,10 @@ jobs:
       - name: SPA fallback for client-side routing
         # GitHub Pages has no SPA rewrite; serving the app shell as 404.html
         # lets deep links like /calendar boot React Router instead of 404ing.
-        run: cp dist/index.html dist/404.html
+        # The pages linked from App Store Connect get real files, so they return 200.
+        run: |
+          cp dist/index.html dist/404.html
+          for p in privacy contact about; do mkdir -p "dist/$p" && cp dist/index.html "dist/$p/index.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
