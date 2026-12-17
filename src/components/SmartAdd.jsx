@@ -128,7 +128,7 @@ export function SmartAdd({ onResult }) {
         <p className="text-slate-400 text-[11px] mt-3 leading-relaxed">
           Smart Add sends the link, text or screenshot you provide to Anthropic (Claude), a
           third-party AI service, to read the show details. See our{' '}
-          <a href="/privacy" className="underline hover:text-white">Privacy Policy</a>. You can
+          <a href="https://tikcal.nyc/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Privacy Policy</a>. You can
           skip this and fill in the form yourself.
         </p>
       )}
