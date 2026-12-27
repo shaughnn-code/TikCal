@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Icon } from './icons.jsx'
-import { INSTAGRAM_URL } from '../lib/socialLinks.js'
+import InstagramBadge from './InstagramBadge.jsx'
 
-// Each link carries its destination. `to` = in-app route (React Router);
-// `href` = external/placeholder ('#' until final targets are set). Product
-// points at real pages today; the rest are stubs to finalize with copy.
+// In-app routes only (React Router `to`). Social lives in its own column as
+// the Instagram badge; no placeholder links.
 const COLUMNS = [
   {
     label: 'Product',
@@ -29,13 +27,6 @@ const COLUMNS = [
       { label: 'Help', to: '/help' },
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms', to: '/terms' },
-    ],
-  },
-  {
-    label: 'Social',
-    links: [
-      { label: 'Instagram', href: INSTAGRAM_URL, icon: 'instagram-logo' },
-      { label: 'TikTok', href: '#' },
     ],
   },
 ]
@@ -93,27 +84,17 @@ export default function SiteFooter() {
             <ul className="space-y-2">
               {col.links.map((l) => (
                 <li key={l.label}>
-                  {l.to ? (
-                    <Link to={l.to} className={linkCls}>{l.label}</Link>
-                  ) : l.href.startsWith('http') ? (
-                    // Real external profile: new tab (Safari on iOS), no referrer.
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${linkCls} inline-flex items-center gap-1.5`}
-                    >
-                      {l.icon && <Icon name={l.icon} size={15} />}
-                      {l.label}
-                    </a>
-                  ) : (
-                    <a href={l.href} className={linkCls}>{l.label}</a>
-                  )}
+                  <Link to={l.to} className={linkCls}>{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
         ))}
+
+        <div style={reveal(COLUMNS.length + 1)}>
+          <div className="text-[11px] uppercase tracking-[0.16em] text-faint mb-3">Social</div>
+          <InstagramBadge compact />
+        </div>
       </div>
     </footer>
   )
