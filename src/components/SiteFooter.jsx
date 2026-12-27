@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Icon } from './icons.jsx'
+import { INSTAGRAM_URL } from '../lib/socialLinks.js'
 
 // Each link carries its destination. `to` = in-app route (React Router);
 // `href` = external/placeholder ('#' until final targets are set). Product
@@ -32,7 +34,7 @@ const COLUMNS = [
   {
     label: 'Social',
     links: [
-      { label: 'Instagram', href: '#' },
+      { label: 'Instagram', href: INSTAGRAM_URL, icon: 'instagram-logo' },
       { label: 'TikTok', href: '#' },
     ],
   },
@@ -93,6 +95,17 @@ export default function SiteFooter() {
                 <li key={l.label}>
                   {l.to ? (
                     <Link to={l.to} className={linkCls}>{l.label}</Link>
+                  ) : l.href.startsWith('http') ? (
+                    // Real external profile: new tab (Safari on iOS), no referrer.
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${linkCls} inline-flex items-center gap-1.5`}
+                    >
+                      {l.icon && <Icon name={l.icon} size={15} />}
+                      {l.label}
+                    </a>
                   ) : (
                     <a href={l.href} className={linkCls}>{l.label}</a>
                   )}
