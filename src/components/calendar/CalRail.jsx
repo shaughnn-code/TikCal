@@ -24,10 +24,20 @@ export default function CalRail({ view, focus, onView, onStep, onToday }) {
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-2 lg:gap-0 shrink-0">
+      {/* Syne is very wide: at its natural width "Dec 2026" overran the 200px
+          rail. Set it taller (bigger size) but horizontally compressed and
+          tightly tracked, and keep the arrows hugging it. The flex
+          justify-center keeps any leftover overflow centred, not pushed right. */}
+      <div className="flex items-center justify-center gap-1 shrink-0">
         <RailBtn onClick={() => onStep(-1)} label="Previous period">‹</RailBtn>
-        <span className="font-heading font-extrabold text-[15px] text-[#eef6f7] whitespace-nowrap px-2">
-          {periodLabel(view, focus)}
+        <span className="flex-1 min-w-0 flex justify-center">
+          <span
+            className={`inline-block origin-center scale-x-[0.72] font-heading font-extrabold
+                        tracking-[-0.03em] leading-none text-[#eef6f7] whitespace-nowrap
+                        ${view === 'month' ? 'text-[18px]' : view === 'week' ? 'text-[13px]' : 'text-[15px]'}`}
+          >
+            {periodLabel(view, focus)}
+          </span>
         </span>
         <RailBtn onClick={() => onStep(1)} label="Next period">›</RailBtn>
       </div>
@@ -74,7 +84,7 @@ const RailBtn = ({ children, onClick, label }) => (
   <button
     onClick={onClick}
     aria-label={label}
-    className="w-7 h-7 shrink-0 rounded-lg border border-line text-muted leading-none
+    className="w-6 h-7 shrink-0 rounded-lg border border-line text-muted leading-none
                hover:text-violet hover:border-violet transition-[color,border-color,transform] duration-150 active:scale-[0.9]
                outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
   >
