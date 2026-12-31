@@ -46,6 +46,18 @@ jobs:
         # GitHub Pages has no SPA rewrite; serving the app shell as 404.html
         # lets deep links like /calendar boot React Router instead of 404ing.
         run: cp dist/index.html dist/404.html
+      - name: Real 200 pages for static routes
+        # 404.html boots the app but answers with HTTP 404, so crawlers,
+        # link previews and App Review see /privacy etc. as missing.
+        # Pages serves /about from about.html (no redirect), so copy the
+        # shell per static route. Keep in sync with <Route> paths in App.jsx;
+        # :param routes still fall back to 404.html.
+        run: |
+          for r in about contact help privacy terms login signup forgot reset \
+                   setup welcome calendar plan discover profile \
+                   friends notifications overlap floor-preview; do
+            cp dist/index.html "dist/$r.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
