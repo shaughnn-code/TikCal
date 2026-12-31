@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { GridBg, Logo } from './ui.jsx'
+import SiteFooter from './SiteFooter.jsx'
 
 // Shared layout for static info/legal pages (About, Help, Privacy, Terms).
 // Public + on-brand: aurora backdrop, wordmark home link, narrow prose column.
@@ -21,7 +22,7 @@ export default function InfoPage({ kicker, title, updated, children }) {
         </Link>
       </header>
 
-      <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-6 pt-6 pb-16">
+      <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-6 pt-6 pb-4">
         {kicker && (
           <div className="font-mono text-[11px] tracking-[0.18em] text-violet mb-3">{kicker}</div>
         )}
@@ -31,6 +32,11 @@ export default function InfoPage({ kicker, title, updated, children }) {
         {updated && <p className="font-mono text-[11px] text-faint mt-3">{updated}</p>}
         <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-slate-300">{children}</div>
       </main>
+
+      {/* Wider than the prose column: the footer's 5-column grid needs room. */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6">
+        <SiteFooter />
+      </div>
     </div>
   )
 }
