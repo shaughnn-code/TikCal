@@ -1,7 +1,6 @@
 import InfoPage, { H2 } from '../components/InfoPage.jsx'
 import Seo from '../components/Seo.jsx'
-import { Icon } from '../components/icons.jsx'
-import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../lib/socialLinks.js'
+import InstagramBadge from '../components/InstagramBadge.jsx'
 
 export default function About() {
   return (
@@ -28,17 +27,8 @@ export default function About() {
       </p>
 
       <H2>Follow along</H2>
-      <p>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-violet hover:text-white underline underline-offset-4 transition-colors"
-        >
-          <Icon name="instagram-logo" size={18} />
-          {INSTAGRAM_HANDLE} on Instagram
-        </a>
-      </p>
+      <p>Show drops, crew nights and what's coming up in NYC.</p>
+      <InstagramBadge />
     </InfoPage>
   )
 }
